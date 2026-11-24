@@ -111,6 +111,9 @@ uv run chibi-llm vocab runs/llmjp150m-n0 --out runs/llmjp150m-n0-v16k --wiki <Wi
 uv run chibi-llm evaluate runs/llmjp150m-n0-v16k
 ```
 
+To run a model you trained in the browser, convert what `chibi-llm vocab` writes and load it with
+[chibi-runtime](https://github.com/simulacra-inc/chibi-runtime#your-own-model).
+
 ## Acknowledgements
 
 - The base model is [llm-jp-3-150m-instruct3](https://huggingface.co/llm-jp/llm-jp-3-150m-instruct3) by the LLM-jp
