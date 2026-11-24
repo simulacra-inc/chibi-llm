@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "chibi-llm"
+version = "0.1.0"
+description = "A small chat model that talks as a character it is given, fine-tuned from llm-jp-3-150m-instruct3"
+readme = "README.md"
+authors = [{ name = "Sakasegawa" }]
+license = "Apache-2.0"
+requires-python = ">=3.11"
+# transformers is the computation, and its generate decides how a seed turns into a reply; the model was trained and
+# its replies compared with 4.57.6.
+dependencies = ["torch>=2.4,<3", "transformers==4.57.6", "tokenizers>=0.22,<0.23", "safetensors>=0.4"]
+
+[project.optional-dependencies]
+modal = ["modal>=1.5"]
+
+[project.scripts]
+chibi-llm = "chibi_llm.cli:main"
+
+[dependency-groups]
+dev = ["pytest>=8"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+chibi_llm = ["characters.md"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
