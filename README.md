@@ -14,7 +14,7 @@
   <img alt="Python 3.11" src="assets/badges/python.svg">
 </p>
 
-chibi-llm is in development, and its weights are not published yet.
+The weights are at [simulacra-inc/chibi-llm](https://huggingface.co/simulacra-inc/chibi-llm) on Hugging Face.
 
 ## Benchmarks
 
@@ -70,7 +70,12 @@ uv sync
 
 A checkpoint is a folder with `model.safetensors`, `tokenizer.json` and `config.json`. A character card is one sentence
 with the character's name, age, first-person pronoun, way of speaking and likes; the package holds the cards of the 40
-training characters and of two that were never trained on (H1, H2).
+training characters and of two that were never trained on (H1, H2). The released checkpoint is downloaded with the
+[Hugging Face CLI](https://huggingface.co/docs/huggingface_hub/guides/cli):
+
+```sh
+hf download simulacra-inc/chibi-llm model.safetensors config.json tokenizer.json --local-dir runs/llmjp150m-n0-v16k
+```
 
 ```python
 import chibi_llm
